@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 input_a=1 input_b=1),y=1,y=1,PASS,outputs/validation_log.txt case T08; outputs/validation_results.csv
+T02,Missing or empty input (input_b empty),Rejected with error (not silently replaced),ValueError: missing input: input_b,PASS,outputs/validation_log.txt missing-input case
+T03,Constraint violation (input_a=2 non-binary),Rejected with error,ValueError: constraint violation: input_a=2 is not binary (0/1),PASS,outputs/validation_log.txt constraint-violation case
+T04,Reset dominance (reset=1 enable=1 input_a=1 input_b=1),y=0,y=0,PASS,outputs/validation_log.txt case T16
+T05,Enable off (reset=0 enable=0 input_a=1 input_b=1),y=0,y=0,PASS,outputs/validation_log.txt case T04
+T06,Exhaustive check of all 16 practice cases,16/16 match expected_output,16/16 match,PASS,outputs/validation_results.csv; outputs/validation_log.txt
